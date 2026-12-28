@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
+<defs>
+<linearGradient id="night" x2=".8" y2="1"><stop stop-color="#a8661f"/><stop offset=".57" stop-color="#54300f"/><stop offset="1" stop-color="#261405"/></linearGradient>
+<linearGradient id="silk" x2=".2" y2="1"><stop stop-color="#fff3d6"/><stop offset=".54" stop-color="#ffc75a"/><stop offset="1" stop-color="#f28a1e"/></linearGradient>
+<linearGradient id="mint" x2=".85" y2=".3"><stop stop-color="#22afbd"/><stop offset="1" stop-color="#86ffe4"/></linearGradient>
+</defs>
+<rect x="2" y="2" width="124" height="124" rx="31" fill="url(#night)" stroke="#c98d45" stroke-width="2"/>
+<g transform="translate(2 9) scale(.9)"><path d="M88 47C85 32 76 25 62 25C46 25 37 34 37 46C37 60 50 63 63 65C78 68 89 72 89 84C89 95 78 101 64 101C50 101 41 96 37 86" fill="none" stroke="url(#silk)" stroke-width="14"/>
+<path d="M42 75C52 67 60 61 72 59.500C78 58 84 59 90 61" fill="none" stroke="#54300f" stroke-width="20"/>
+<path d="M15 92C36 86 46 66 70 60C86 56 98 60 108 70" fill="none" stroke="url(#mint)" stroke-width="13"/></g>
+<path transform="translate(3 0)" d="M95 17Q97 31 110 33Q97 35 95 49Q93 35 80 33Q93 31 95 17" fill="#fff4dc"/>
+</svg>
