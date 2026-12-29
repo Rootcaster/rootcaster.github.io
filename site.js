@@ -31,11 +31,11 @@ D.threads.forEach(([colour,turned,shift],k)=>{
 const stage=t=>t.replace(/^v/,'').replace(/-alpha\.(\d+)$/,' · Alpha $1').replace(/-beta\.(\d+)$/,root.lang==='fr'?' · Bêta $1':' · Beta $1').replace(/-rc\.(\d+)$/,' · RC $1')
 for(const name of D.programs)(async()=>{
  let r;const key='weave.release.'+name
- try{r=JSON.parse(sessionStorage.getItem(key))}catch{}
+ try{r=JSON.parse(sessionStorage.getItem(key));if(!(Date.now()-r.at<6e5))r=null}catch{r=null}
  if(!r){
   const a=await fetch(`https://api.github.com/repos/Rootcaster/${name}/releases${D.stable?.includes(name)?'/latest':'?per_page=1'}`);if(!a.ok)return
   const n=[await a.json()].flat()[0];if(!n||!/^v\d+\.\d+\.\d+(\.\d+)?(-(alpha|beta|rc)\.\d+)?$/.test(n.tag_name))return
-  r={tag:n.tag_name,files:n.assets.map(x=>x.name)};try{sessionStorage.setItem(key,JSON.stringify(r))}catch{}
+  r={tag:n.tag_name,files:n.assets.map(x=>x.name),at:Date.now()};try{sessionStorage.setItem(key,JSON.stringify(r))}catch{}
  }
  for(const e of $$(`a[data-of="${name}"]`)){const f=e.dataset.file;if(!f)e.href=`https://github.com/Rootcaster/${name}/releases/tag/${r.tag}`;else if(r.files.includes(f))e.href=`https://github.com/Rootcaster/${name}/releases/download/${r.tag}/${f}`}
  for(const e of $$(`[data-version="${name}"]`))e.textContent=stage(r.tag)
